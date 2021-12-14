@@ -100,7 +100,7 @@ dotnet run
 
 Ensure that the `ASPNETCORE_ENVIRONMENT` environment variable is set to `Development`, either through a `launchSettings.json` or through your IDE's settings.
 
-Open [https://localhost:5001](https://localhost:5001) to run notifo.
+Open [https://localhost:5002](https://localhost:5002) to run notifo.
 
 You can also run and debug the backend with Visual Studio 2019. But here are some things you should do before you start your debug session:
 
