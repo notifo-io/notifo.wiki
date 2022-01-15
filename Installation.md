@@ -1,6 +1,6 @@
-# Installation
-
 Notifo is provided as container image and can be installed in kubernetes, docker, docker-swarm and every platform that supports containers.
+
+# Requirements
 
 ## Strict Requirements
 
