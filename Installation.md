@@ -16,7 +16,7 @@ You can configure the connection string with:
 > If you want to have support for another database, you can create an issue in Github. 
 
 ### Https
-Chrome and Google has increased the requirements in the last year. Some redirects are only possible for https websites. Therefore Notifo needs a valid https certificate. The docker-compose setup uses caddy and lets encrypt to configure the SSL certificate automatically and free of charge.
+Chrome and Google has increased the requirements in the last year. Some redirects are only possible for https websites. Therefore notifo needs a valid https certificate. The docker-compose setup uses caddy and lets encrypt to configure the SSL certificate automatically and free of charge.
 
 ## Additional Requirements
 
@@ -30,7 +30,7 @@ Use the following setting to turn on sticky sessions:
 1. `WEB__SIGNALR__STICKY=true` (Remember the two underscores).
 
 ### Redis
-For scale out scenarios (you have more than one Notifo instance) you need a backplane for SignalR. This backplane is used to establish a communication between your instances. For example when you have two nodes (*node1* and *node2*). The user is connected to *node1*, but the notification is received from *node2*. Then *node2* has to send the notification to *node1*, which then sends it to browser of the user.
+For scale out scenarios (you have more than one notifo instance) you need a backplane for SignalR. This backplane is used to establish a communication between your instances. For example when you have two nodes (*node1* and *node2*). The user is connected to *node1*, but the notification is received from *node2*. Then *node2* has to send the notification to *node1*, which then sends it to browser of the user.
 
 You can configure the connection string to your redis instance with:
 
