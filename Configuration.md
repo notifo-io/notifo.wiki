@@ -43,9 +43,9 @@ assetstore:folder:path="MyAssets"
 
 Casing does not matter.
 
-## Important settings
+## Important Configuration
 
-#### Settings and Environment Variables
+#### Settings
 
 These are the most important settings:
 
