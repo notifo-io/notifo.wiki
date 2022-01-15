@@ -2,7 +2,7 @@
 
 We use the [ASP.NET Core Configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration) model for all settings.
 
-You can configure Notifo using the following ways:
+You can configure notifo using the following ways:
 
 1. The `appsettings.json` file.
 2. The `appsettings.Production.json` file.
@@ -47,7 +47,7 @@ Casing does not matter.
 
 These are the most important settings:
 
-* `urls:baseUrl`: The base URL under which Notifo is running. It is used to generate hyperlinks and to make redirects with the correct host name. In some environments, Notifo is running behind several proxies, e.g. cloudflare, google load balancer and so on. In these cases the original host name might get lost. Therefore we introduced this configuration value. 
+* `urls:baseUrl`: The base URL under which notifo is running. It is used to generate hyperlinks and to make redirects with the correct host name. In some environments, notifo is running behind several proxies, e.g. cloudflare, google load balancer and so on. In these cases the original host name might get lost. Therefore we introduced this configuration value. 
 * `identity:adminEmail`: The email address of the admin user. You can also set the admin email with the initial setup screen. 
 * `identity:adminPassword`: The password of the admin user (Must contain lowercase, uppercase letter, number and special character). You can also set the admin password with the initial setup screen.  ser (Must contain lowercase, uppercase letter, number and special character). You can also set the admin password with the initial setup screen.        
 
@@ -65,7 +65,7 @@ Many systems support health checks to determinate the health of a service. For e
 
 Notifo provides the following health checks:
 
-* `/healthz` (e.g. [https://app.notifo.io/healthz](https://app.notifo.io/healthz)): An endpoint to check if Notifo can serve HTTP requests. Recommended health check for liveness, startup and readiness probes.
+* `/healthz` (e.g. [https://app.notifo.io/healthz](https://app.notifo.io/healthz)): An endpoint to check if notifo can serve HTTP requests. Recommended health check for liveness, startup and readiness probes.
 
 # Troubleshooting
 
@@ -73,7 +73,7 @@ Please check the logs to see detailed error messages.
 
 ## Login screen shows 'Operation failed' message.
 
-Typically the login fails, because the `urls:baseUrl` setting has an invalid value. Ensure that the domain that is used by your users is configured here. Notifo might run behind several other servers like Cloudflare, load balancers and reverse proxies and does not know the original domain. Therefore we must configure the URL.
+Typically the login fails, because the `urls:baseUrl` setting has an invalid value. Ensure that the domain that is used by your users is configured here. notifo might run behind several other servers like Cloudflare, load balancers and reverse proxies and does not know the original domain. Therefore we must configure the URL.
 
 ## I see the login screen but I cannot login.
 
