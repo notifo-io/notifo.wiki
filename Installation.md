@@ -67,7 +67,7 @@ But notifo is just a console app built on top of ASP.NET Core and can run on all
 
 For containers you have to execute the following steps:
 
-1. Configure the system with environment variables (see the previous section or the article about [configuration](../configuration)). The only relevant setting is the `URLS__BASEURL` environment variable which must point to the URL under which your Notifo instance is available. For example `https://app.notifo.io` for the demo instance.
+1. Configure the system with environment variables (see the previous section or the article about [configuration](configuration)). The only relevant setting is the `URLS__BASEURL` environment variable which must point to the URL under which your Notifo instance is available. For example `https://app.notifo.io` for the demo instance.
 2. Configure volume mounts, e.g. for the app storage.
 3. Use the image: `notifo/notifo:1`. Ensure that you specify at least a major version. If you use the latest tag it can happen that your instance is updated automatically to the next major version, when a restart happens or a new node is added to your cluster.
 
