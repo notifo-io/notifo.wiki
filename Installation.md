@@ -13,7 +13,7 @@ You can configure the connection string with:
 
 1. `STORAGE__MONGODB__CONNECTIONSTRING=mongodb://localhost` (Remember the two underscores).
 
-> If you want to have support for another database, you can create an issue in Github. 
+> If you want to have support for another database, you can create an issue in Github.
 
 ### Https
 Chrome and Google has increased the requirements in the last year. Some redirects are only possible for https websites. Therefore notifo needs a valid https certificate. The docker-compose setup uses caddy and lets encrypt to configure the SSL certificate automatically and free of charge.
@@ -49,4 +49,31 @@ Notifo uses a lot of queues to distribute the load. Therefore a messaging soluti
 
 You can configure the messaging solution with these app settings: https://github.com/notifo-io/notifo/blob/main/backend/src/Notifo/appsettings.json#L70
 
-> If you want to have support for another messaging solution, you can create an issue in Github. 
+> If you want to have support for another messaging solution, you can create an issue in Github.
+
+# Installation
+
+Notifo is built as container image. How you install it, depends on your environment. In the following section we explain the installation with docker-compose, but it is very similar for kubernetes, azure container services and so on.
+
+## Other platforms
+
+But notifo is just a console app built on top of ASP.NET Core and can run on all operation systems. If you do not use containers, you can read the official hosting guides from Microsoft: https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/
+
+* [Windows IIS](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/)
+* [Linux nginx](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx)
+* [Linux Apache](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-apache)
+
+## Containers
+
+For containers you have to execute the following steps:
+
+1. Configure the system with environment variables (see the previous section or the article about [configuration](../configuration)). The only relevant setting is the `URLS__BASEURL` environment variable which must point to the URL under which your Notifo instance is available. For example `https://app.notifo.io` for the demo instance.
+2. Configure volume mounts, e.g. for the app storage.
+3. Use the image: `notifo/notifo:1`. Ensure that you specify at least a major version. If you use the latest tag it can happen that your instance is updated automatically to the next major version, when a restart happens or a new node is added to your cluster.
+
+We provide a two docker-compose files under the following URL:
+
+https://github.com/notifo-io/notifo/tree/main/deployment/docker-compose
+
+* `docker-compose.yml` installs notifo, MongoDB and [caddy](https://caddyserver.com/). Caddy is used as reverse proxy and also handles https. In this case you do not need another reverse proxy and you just need a DNS record to your server.
+* `docker-compose-noproxy.yml` installs notifo and MongoDB, but no reverse proxy. This setup is useful if your hosting provider already has a solution in place or if you have a reverse proxy configured and ready to be used. You can also use [cloudflare](https://www.cloudflare.com/) for https termination. In this case you do not get https from end-to-end, but this might be acceptable for you.
