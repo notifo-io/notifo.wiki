@@ -1,6 +1,4 @@
-# Configuration
-
-## Configuration model
+# Configuration model
 
 We use the [ASP.NET Core Configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration) model for all settings.
 
@@ -43,9 +41,9 @@ assetstore:folder:path="MyAssets"
 
 Casing does not matter.
 
-## Important Configuration
+# Important Configuration
 
-#### Settings
+## Settings
 
 These are the most important settings:
 
@@ -61,7 +59,7 @@ Set
 
 to empty to disable authentication with third party providers.
 
-#### Health Checks
+## Health Checks
 
 Many systems support health checks to determinate the health of a service. For example load balancers periodically call an endpoint of the service to remove dead nodes from the list of available nodes and to stop serving HTTP requests to these nodes.
 
@@ -69,15 +67,15 @@ Notifo provides the following health checks:
 
 * `/healthz` (e.g. [https://app.notifo.io/healthz](https://app.notifo.io/healthz)): An endpoint to check if Notifo can serve HTTP requests. Recommended health check for liveness, startup and readiness probes.
 
-## Troubleshooting
+# Troubleshooting
 
 Please check the logs to see detailed error messages.
 
-### Login screen shows 'Operation failed' message.
+## Login screen shows 'Operation failed' message.
 
 Typically the login fails, because the `urls:baseUrl` setting has an invalid value. Ensure that the domain that is used by your users is configured here. Notifo might run behind several other servers like Cloudflare, load balancers and reverse proxies and does not know the original domain. Therefore we must configure the URL.
 
-### I see the login screen but I cannot login.
+## I see the login screen but I cannot login.
 
 Ensure that you have configured a strong password if you use `identity:adminPassword`.
 
