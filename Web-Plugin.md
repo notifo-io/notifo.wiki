@@ -15,8 +15,8 @@ Add the following snippet to your html file:
 ```
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script>
-   var notifo = window['notifo'] || (window['notifo'] = [])
-   // YOUR CODE here.
+    var notifo = window['notifo'] || (window['notifo'] = [])
+    // YOUR CODE here.
 </script>
 ```
 
@@ -26,12 +26,19 @@ The next step is to initialize the SDK. Usually the following code is enough:
 
 ```
 <script<script>
-   var notifo = notifo || [];
-   // YOUR CODE here.
-   notifo.push(['init', {
-     userToken: 'YOUR_USER_API_KEY'
-   });
+    var notifo = notifo || [];
+    // YOUR CODE here.
+    notifo.push(['init', {
+        userToken: 'YOUR_USER_API_KEY'
+    });
 </script>
+```
+
+The api key can be found at the user details page:
+
+![User Token](https://user-images.githubusercontent.com/1236435/201406900-b10a4984-9051-483b-b12a-b053e51369e2.png)
+
+You can configure a wid
 ```
 
 The api key can be found at the user details page:
@@ -109,11 +116,11 @@ Everything together
 ```
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script<script>
-   var notifo = window['notifo'] || (window['notifo'] = [])
-   // YOUR CODE here.
-   notifo.push(['init', {
-     userToken: 'YOUR_USER_API_KEY'
-   });
+    var notifo = window['notifo'] || (window['notifo'] = [])
+    // YOUR CODE here.
+    notifo.push(['init', {
+        userToken: 'YOUR_USER_API_KEY'
+    });
     notifo.push(['subscribe']);
 </script>
 
