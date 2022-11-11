@@ -15,7 +15,7 @@ Add the following snippet to your html file:
 ```
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script>
-   var notifo = notifo || [];
+   var notifo = window['notifo'] || (window['notifo'] = [])
    // YOUR CODE here.
 </script>
 ```
@@ -109,11 +109,12 @@ Everything together
 ```
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script<script>
-   var notifo = notifo || [];
+   var notifo = window['notifo'] || (window['notifo'] = [])
    // YOUR CODE here.
    notifo.push(['init', {
      userToken: 'YOUR_USER_API_KEY'
    });
+    notifo.push(['subscribe']);
 </script>
 
 <div id="notifo-button"></div>
