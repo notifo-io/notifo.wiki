@@ -117,7 +117,6 @@ Everything together
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script<script>
     var notifo = window['notifo'] || (window['notifo'] = [])
-    // YOUR CODE here.
     notifo.push(['init', {
         userToken: 'YOUR_USER_API_KEY'
     });
