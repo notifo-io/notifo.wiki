@@ -34,18 +34,11 @@ The next step is to initialize the SDK. Usually the following code is enough:
 </script>
 ```
 
-The api key can be found at the user details page:
+Each user has its own API Key to ensure that a user can only access its own messages. You can find the API Key in the user details page.
 
 ![User Token](https://user-images.githubusercontent.com/1236435/201406900-b10a4984-9051-483b-b12a-b053e51369e2.png)
 
-You can configure a wid
-```
-
-The api key can be found at the user details page:
-
-![User Token](https://user-images.githubusercontent.com/1236435/201406900-b10a4984-9051-483b-b12a-b053e51369e2.png)
-
-You can configure a wide range of other settings, that are usually not needed:
+You can also configure a wide range of other settings, that are usually not needed:
 
 https://github.com/notifo-io/notifo/blob/main/frontend/src/sdk/shared/config.ts#L316
 
@@ -69,7 +62,7 @@ The default widget shows notification and provides a tab for basic settings.
 
 You can show the widget with the following code:
 
-```
+```html
 <div id="notifo-button"></div>
 <script>
     notifo.push(['show-notifications', 'notifo-button', { style: 'notifo' }]);
@@ -91,7 +84,7 @@ This widget can be used to let the user subscribe to a topic:
 
 You can show the widget with the following code:
 
-```
+```html
 <div id="topic-button"></div>
 <script>
     notifo.push(['show-topic', 'topic-button', 'news/general', { style: 'heart' }]);
@@ -113,7 +106,7 @@ https://github.com/notifo-io/notifo/blob/main/frontend/src/sdk/shared/config.ts#
 
 Everything together
 
-```
+```html
 <script src="https://app.notifo.io/notifo-sdk.js"></script>
 <script<script>
     var notifo = window['notifo'] || (window['notifo'] = [])
